@@ -28,7 +28,7 @@ export function WorkoutHighlight({ workout, session, now, start }: {
           <p>FOCO DO TREINO</p>
           <ul>{workout.groups.map(group => <li key={group}>{group}</li>)}</ul>
         </div>
-        <Anatomy group={workout.muscle} className="workout-highlight-art" />
+        <Anatomy group={workout.muscle} imageUrl={workout.anatomyImageUrl} label={workout.groups.join(", ")} className="workout-highlight-art" />
       </div>
       <div className="workout-highlight-footer">
         <div className="workout-highlight-metrics">

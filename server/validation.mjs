@@ -3,7 +3,7 @@ const id = z.string().min(1).max(200);
 const text = z.string().max(5000);
 const nonempty = z.string().trim().min(1).max(200);
 const imageUrl = z.union([z.literal(''),z.string().regex(/^\/exercises\/[a-z0-9-]+\.webp$/),z.url().refine(v=>/^https?:/.test(v))]);
-const unit = z.enum(['reps','seconds']);
+const unit = z.enum(['reps','seconds','minutes']);
 const exercise = z.object({id, name:nonempty, sets:z.number().int().min(1).max(100), reps:nonempty, load:z.number().min(0).max(2000), rest:z.number().min(0).max(7200),imageUrl:imageUrl.optional(),unit:unit.optional()}).passthrough();
 const workout = z.object({id,name:nonempty,exercises:z.array(exercise).max(500)}).passthrough();
 const session = z.object({id,workout,sets:z.array(z.object({exerciseId:id,setIndex:z.number().int().min(0),load:z.number().min(0),reps:z.number().min(0),completedAt:text}).passthrough()),startedAt:text}).passthrough();
@@ -14,6 +14,6 @@ export const password = z.string().min(6).max(128).refine(value=>value.trim().le
 export const studentAccess = z.object({login:z.string().trim().toLowerCase().min(3).max(200).regex(/^[a-z0-9][a-z0-9._@+-]*$/),temporaryPassword:password.optional()});
 export const passwordChange = z.object({currentPassword:z.string().min(1).max(1024),newPassword:password});
 export const student = z.object({name:nonempty,email:z.email().max(200),phone:text,birthDate:text,goal:text,status:z.enum(['ATIVO','INATIVO']),notes:text,access:studentAccess.optional()});
-export const plan = z.object({name:nonempty,studentId:z.string().max(200),description:text,status:z.enum(['ATIVO','RASCUNHO']),duration:z.number().min(1).max(600),exercises:z.array(exercise).min(1).max(500)});
+export const plan = z.object({name:nonempty,studentId:z.string().max(200),description:text,status:z.enum(['ATIVO','RASCUNHO']),duration:z.number().min(1).max(600),exercises:z.array(exercise).min(1).max(500),anatomyImageUrl:z.string().regex(/^\/workouts\/[a-z0-9-]+\.webp$/).optional()});
 export const assessment = z.object({studentId:id,date:z.iso.date(),weight:z.number().min(10).max(500),height:z.number().min(50).max(250),waist:z.number().min(0).max(300).nullable(),hip:z.number().min(0).max(300).nullable(),bodyFat:z.number().min(0).max(100).nullable(),notes:text});
 export const library = z.object({name:nonempty,muscleGroup:nonempty,equipment:text,instructions:text,imageUrl,unit:unit.optional(),defaultReps:z.string().max(30).optional()});

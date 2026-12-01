@@ -39,8 +39,20 @@ export default function Home({
   }, [data.activeSession?.id]);
   const
     hour = now.getHours(),
-    today = localDate();
+    today = localDate(now);
   const workout = data.activeSession?.workout || suggestedWorkout(data);
+  const last = data.history[0];
+  const prescription = data.workoutPrescription;
+  let restDay = false;
+  if (prescription?.restAfterCycle && Array.isArray(prescription.planIds) && last && !data.activeSession) {
+    const finalPlan = prescription.planIds.at(-1);
+    const lastPlan = last.workout.id.slice(last.workout.id.lastIndexOf(":") + 1);
+    if (lastPlan === finalPlan) {
+      const restDate = new Date(last.finishedAt);
+      restDate.setDate(restDate.getDate() + 1);
+      restDay = today <= localDate(restDate);
+    }
+  }
   const logs = data.mealLogs[today] || [];
   const meals = [...data.meals].sort((a, b) => a.time.localeCompare(b.time));
   const time = `${String(hour).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
@@ -60,7 +72,10 @@ export default function Home({
       <div className="dashboard-grid">
         <div className="dashboard-main">
           <WeeklyCheckIn today={now} />
-          {workout ? <WorkoutHighlight workout={workout} session={data.activeSession} now={now.getTime()} start={start} />
+          {restDay ? <section className="hero-workout"><div className="hero-content">
+            <h2>Descanso</h2>
+            <p>Você concluiu o ciclo A, B, C, A, B. Depois do dia de descanso, recomece pelo Treino A.</p>
+          </div></section> : workout ? <WorkoutHighlight workout={workout} session={data.activeSession} now={now.getTime()} start={start} />
             : <section className="hero-workout"><div className="hero-content"><h2>Seus treinos</h2><p>Seus treinos aparecerão aqui assim que seu professor vincular um plano à sua conta.</p></div></section>}
         </div>
         <aside className="dashboard-aside">

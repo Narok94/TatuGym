@@ -1,0 +1,9 @@
+.workout-card-with-anatomy .assigned-workout-copy {
+  width: 54%;
+  max-width: 54%;
+  min-width: 0;
+}
+.workout-card-with-anatomy .assigned-workout-copy p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

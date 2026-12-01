@@ -8,7 +8,7 @@ export interface Exercise {
   load: number;
   rest: number;
   imageUrl?: string;
-  unit?: "reps" | "seconds";
+  unit?: "reps" | "seconds" | "minutes";
   instructions?: string;
 }
 export interface Workout {
@@ -18,6 +18,7 @@ export interface Workout {
   groups: string[];
   duration: number;
   muscle: MuscleGroup;
+  anatomyImageUrl?: string;
   exercises: Exercise[];
 }
 export interface Meal {
@@ -57,6 +58,7 @@ export interface AppData {
   welcomed: boolean;
   theme: Theme;
   workouts: Workout[];
+  workoutPrescription?: { id: string; planIds: string[]; restAfterCycle?: boolean };
   meals: Meal[];
   mealLogs: Record<string, string[]>;
   activeSession: Session | null;

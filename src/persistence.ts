@@ -12,7 +12,17 @@ let error='';
 const pendingKey=()=>`forja:pending:${userId}`;
 const emit=()=>window.dispatchEvent(new Event('forja:data'));
 export const readStudent=()=>state;
-export const viewStudent=()=>({...state.data,workouts:[...state.data.workouts,...(state.assignedPlans??[])].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true,sensitivity:'base'})||a.id.localeCompare(b.id))});
+export function viewStudent() {
+  const workouts = [...state.data.workouts, ...(state.assignedPlans ?? [])].sort((a,b) =>
+    a.name.localeCompare(b.name, 'pt-BR', { numeric: true, sensitivity: 'base' }) || a.id.localeCompare(b.id));
+  const prescription = state.data.workoutPrescription;
+  if (prescription?.restAfterCycle && Array.isArray(prescription.planIds)) {
+    const order = new Map(prescription.planIds.map((id, index) => [id, index]));
+    const position = (id: string) => order.get(id.slice(id.lastIndexOf(':') + 1)) ?? order.size;
+    workouts.sort((a, b) => position(a.id) - position(b.id));
+  }
+  return { ...state.data, workouts };
+}
 export const persistenceError=()=>error;
 export function exportPreservedData(session:AuthSession) {
   const keys=Object.keys(localStorage).filter(key=>key===`forja:pending:${session.userId}`||(session.role==='ALUNO'&&session.login==='henrique'&&(key===LEGACY_STUDENT_KEY||key.startsWith(`${LEGACY_STUDENT_KEY}:`))));
@@ -93,8 +103,8 @@ export async function flushStudent() {
     while(localStorage.getItem(pendingKey())) {
       const version=generation;const draft=state;
       try {
-        const saved=await api<{revision:number}>('student',draft);
-        state={...state,revision:saved.revision};
+        const saved=await api<{revision:number;data?:AppData;assignedPlans?:Workout[]}>('student',draft);
+        state={...state,revision:saved.revision,...(version===generation && saved.data?{data:saved.data,assignedPlans:saved.assignedPlans ?? state.assignedPlans}:{})};
         if(version===generation) {localStorage.removeItem(pendingKey());error='';}
         else localStorage.setItem(pendingKey(),JSON.stringify(state));
         emit();

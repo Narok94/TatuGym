@@ -15,7 +15,7 @@ for(const item of catalog) {
   const hash=createHash('sha256').update(bytes).digest('hex');
   if(hashes.has(hash)) throw new Error(`Imagem repetida em movimentos diferentes: ${item.name}`);
   hashes.add(hash);
-  if(!item.equipment || !item.instructions || !['reps','seconds'].includes(item.unit)) throw new Error(`Cadastro incompleto: ${item.name}`);
+  if(!item.equipment || !item.instructions || !['reps','seconds','minutes'].includes(item.unit)) throw new Error(`Cadastro incompleto: ${item.name}`);
 }
 const baseGroups=['Peito','Costas','Ombros','Bíceps','Tríceps','Quadríceps','Posteriores de coxa','Glúteos','Panturrilhas','Abdômen'];
 if(baseGroups.some(group=>(groups.get(group)??0)<10)) throw new Error('Preserve os 10 exercícios de cada grupo original ao ampliar o catálogo.');

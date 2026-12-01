@@ -12,6 +12,7 @@ import treinoA from "../assets/cards/treino_a.webp";
 import treinoB from "../assets/cards/treino_b.webp";
 import treinoC from "../assets/cards/treino_c.webp";
 import { PageHeader, SectionTitle } from "../components/UI";
+import "./workoutCovers.css";
 
 const workoutCards: Record<string, string> = { a: treinoA, b: treinoB, c: treinoC };
 const cardDescriptions: Record<string, string> = {
@@ -22,10 +23,12 @@ export function Workouts({
   workouts,
   navigate,
   activeWorkoutName,
+  restAfterCycle,
 }: {
   workouts: Workout[];
   navigate: (page: string) => void;
   activeWorkoutName?: string;
+  restAfterCycle?: boolean;
 }) {
   return (
     <section className="workouts-index">
@@ -40,14 +43,15 @@ export function Workouts({
           </button>
         )}
       </PageHeader>
+      {restAfterCycle && <p className="demo-note">Siga os treinos na ordem abaixo. Descanse depois da última sessão antes de reiniciar o ciclo.</p>}
       <div className="workout-grid">
         {workouts.map((w) => (
-          <button key={w.id} className="workout-card asset-workout-card"
+          <button key={w.id} className={`workout-card asset-workout-card${w.anatomyImageUrl ? ' workout-card-with-anatomy' : ''}`}
             aria-label={`Abrir ${w.name}`} onClick={() => navigate(`workout/${w.id}`)}>
-            {workoutCards[w.id] ? <img className="workout-card-image"
+            {workoutCards[w.id] && !w.anatomyImageUrl ? <img className="workout-card-image"
               src={workoutCards[w.id]} alt={`${w.name}: ${cardDescriptions[w.id] ?? w.groups.join(", ")}`} decoding="async" />
               : <div className="assigned-workout-cover">
-                <Anatomy group={w.muscle} />
+                <Anatomy group={w.muscle} imageUrl={w.anatomyImageUrl} label={w.groups.join(", ")} />
                 <div className="assigned-workout-copy">
                   <span className="assigned-workout-label">{w.id.startsWith('assigned:') ? 'PLANO DO PROFESSOR' : 'SEU TREINO'}</span>
                   <h2>{w.name}</h2><p>{w.groups.join(' · ')}</p>
@@ -103,7 +107,7 @@ export function WorkoutDetails({
               <span className="exercise-info">
                 <strong>{e.name}</strong>
                 <span>
-                  {e.sets} séries <i /> {e.reps} {e.unit === 'seconds' ? 'segundos' : 'repetições'}
+                  {e.sets} {e.sets === 1 ? 'série' : 'séries'} <i /> {e.reps} {e.unit === 'minutes' ? 'minutos' : e.unit === 'seconds' ? 'segundos' : 'repetições'}
                 </span>
                 <small>
                   {e.load} kg <span>·</span> {e.rest}s de descanso

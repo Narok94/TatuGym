@@ -9,11 +9,13 @@ const anatomy = {
   legs: { src: legs, label: "Pernas, glúteos e abdômen, vistas anterior e posterior" },
 };
 
-export function Anatomy({ group, className = "" }: {
+export function Anatomy({ group, className = "", imageUrl, label }: {
   group: MuscleGroup;
   className?: string;
+  imageUrl?: string;
+  label?: string;
 }) {
   const image = anatomy[group];
-  return <img className={`anatomy ${className}`} src={image.src}
-    alt={image.label} decoding="async" />;
+  return <img className={`anatomy ${className}`} src={imageUrl || image.src}
+    alt={label || image.label} decoding="async" />;
 }

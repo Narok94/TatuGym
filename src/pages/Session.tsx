@@ -84,13 +84,13 @@ export default function Session({ session, history, update, back, finish }: {
     </div>
     {exercise.instructions && <details className="execution-guidance"><summary>Orientações do exercício</summary><p>{exercise.instructions}</p></details>}
     <div className="execution-values" key={key}>
-      <label><input aria-label={exercise.unit === 'seconds' ? 'Segundos da série atual' : 'Repetições da série atual'} type="number" inputMode="numeric" min="1" max="999" step="1" disabled={index === undefined} value={emptyField === `${key}:reps` || Number.isNaN(values.reps) ? "" : values.reps}
+      <label><input aria-label={exercise.unit === 'minutes' ? 'Minutos da série atual' : exercise.unit === 'seconds' ? 'Segundos da série atual' : 'Repetições da série atual'} type="number" inputMode="numeric" min="1" max="999" step="1" disabled={index === undefined} value={emptyField === `${key}:reps` || Number.isNaN(values.reps) ? "" : values.reps}
         onFocus={e => { if (e.currentTarget.value === "0") draft("reps", ""); else e.currentTarget.select(); }}
-        onBlur={() => setEmptyField(null)} onChange={e => draft("reps", e.target.value)} /><span>{exercise.unit === 'seconds' ? 'segundos' : 'repetições'} <small>alvo {exercise.reps}</small></span></label>
+        onBlur={() => setEmptyField(null)} onChange={e => draft("reps", e.target.value)} /><span>{exercise.unit === 'minutes' ? 'minutos' : exercise.unit === 'seconds' ? 'segundos' : 'repetições'} <small>alvo {exercise.reps}</small></span></label>
       <label><input aria-label="Carga da série atual em kg" type="number" inputMode="decimal" min="0" max="1000" step="0.5" disabled={index === undefined} value={emptyField === `${key}:load` || Number.isNaN(values.load) ? "" : values.load}
         onFocus={e => { if (e.currentTarget.value === "0") draft("load", ""); else e.currentTarget.select(); }}
         onBlur={() => setEmptyField(null)} onChange={e => draft("load", e.target.value)} /><span>kg</span></label>
-      {previous && <small className="execution-previous">Última execução: {previous.reps} {exercise.unit === 'seconds' ? 'segundos' : 'repetições'} · {previous.load.toLocaleString("pt-BR")} kg</small>}
+      {previous && <small className="execution-previous">Última execução: {previous.reps} {exercise.unit === 'minutes' ? 'minutos' : exercise.unit === 'seconds' ? 'segundos' : 'repetições'} · {previous.load.toLocaleString("pt-BR")} kg</small>}
     </div>
     <div className="execution-rest">
       <div className="execution-timer">

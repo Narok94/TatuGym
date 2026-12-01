@@ -35,9 +35,18 @@ export async function studentWrite(db,user,body) {
   const old = await studentRead(db,user);
   if (old.revision !== body.revision) fail(409,'Os dados mudaram em outro dispositivo. Sua cópia local foi preservada; recarregue após exportá-la.');
   data.user.id = user.id;
+  // A replaced prescription belongs to the server. Old clients may still send
+  // their former local workouts even after reading a newer revision.
+  const prescription=old.data.workoutPrescription;
+  if(prescription?.id && Array.isArray(prescription.planIds)) {
+    data.workoutPrescription=prescription;
+    data.workouts=[];
+    const currentIds=new Set(old.assignedPlans.map(plan=>plan.id));
+    if(data.activeSession && !currentIds.has(data.activeSession.workout.id)) data.activeSession=null;
+  } else delete data.workoutPrescription;
   const result = await db.query('INSERT INTO forja.student_data(user_id,data,checkins) VALUES($1,$2,$3) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data,checkins=excluded.checkins,revision=forja.student_data.revision+1,updated_at=now() RETURNING revision',[user.id,JSON.stringify(data),JSON.stringify(records)]);
   await projectStudent(db,user,data,old.revision?old.data:undefined);
-  return {revision:result.rows[0].revision};
+  return {revision:result.rows[0].revision,...(prescription?{data,assignedPlans:old.assignedPlans}:{})};
 }
 export async function importStudent(db,user,body) {
   if (user.login !== 'henrique') fail(403,'Importação disponível apenas para o proprietário dos dados locais.');

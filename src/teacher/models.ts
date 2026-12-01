@@ -7,10 +7,11 @@ export interface Student {
 }
 export interface PlanExercise {
   id: string; name: string; muscleGroup: string; sets: number; reps: string; load: number;
-  rest: number; instructions: string; libraryId?: string; imageUrl?: string; unit?: "reps" | "seconds";
+  rest: number; instructions: string; libraryId?: string; imageUrl?: string; unit?: "reps" | "seconds" | "minutes";
 }
 export interface TrainingPlan {
   id: string; teacherId: string; studentId: string; name: string; description: string;
+  anatomyImageUrl?: string;
   status: "RASCUNHO" | "ATIVO"; duration: number; exercises: PlanExercise[]; updatedAt: string;
 }
 export interface Assessment {
@@ -19,7 +20,7 @@ export interface Assessment {
 }
 export interface LibraryExercise {
   id: string; teacherId: string; name: string; muscleGroup: string; equipment: string;
-  instructions: string; imageUrl: string; unit?: "reps" | "seconds"; defaultReps?: string;
+  instructions: string; imageUrl: string; unit?: "reps" | "seconds" | "minutes"; defaultReps?: string;
 }
 export interface Activity { id: string; teacherId: string; title: string; at: string }
 export interface TeacherSnapshot {

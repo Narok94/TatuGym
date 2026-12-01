@@ -7,7 +7,8 @@
     "instructions": "Apoie os pés, mantenha as escápulas estáveis e desça a barra com controle até a linha do peito.",
     "imageUrl": "/exercises/supino-reto.webp",
     "aliases": [
-      "Supino reto com barra"
+      "Supino reto com barra",
+      "Supino Reto (Barra)"
     ],
     "unit": "reps",
     "defaultReps": "8–12"
@@ -19,7 +20,10 @@
     "equipment": "Halteres e banco inclinado",
     "instructions": "Mantenha as escápulas apoiadas e empurre os halteres acima do peito, com o tronco estável no banco inclinado.",
     "imageUrl": "/exercises/supino-inclinado.webp",
-    "aliases": ["Supino inclinado com halteres"],
+    "aliases": [
+      "Supino inclinado com halteres",
+      "Supino Inclinado (Halteres)"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -96,7 +100,10 @@
     "equipment": "Máquina peck deck",
     "instructions": "Apoie as costas e aproxime os braços à frente do peito sem elevar os ombros.",
     "imageUrl": "/exercises/peck-deck.webp",
-    "aliases": [],
+    "aliases": [
+      "Crucifixo na Máquina",
+      "Crucifixo na máquina"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -119,7 +126,9 @@
     "instructions": "Apoie as coxas e puxe a barra pela frente, em direção à parte superior do peito.",
     "imageUrl": "/exercises/puxada-frontal.webp",
     "aliases": [
-      "Puxada alta"
+      "Puxada alta",
+      "Puxada Alta (Pulley Frente)",
+      "Puxada alta frontal"
     ],
     "unit": "reps",
     "defaultReps": "8–12"
@@ -131,7 +140,10 @@
     "equipment": "Polia baixa e triângulo",
     "instructions": "Mantenha o tronco estável e puxe o pegador em direção ao abdômen, aproximando as escápulas.",
     "imageUrl": "/exercises/remada-baixa.webp",
-    "aliases": [],
+    "aliases": [
+      "remada sentada",
+      "Remada sentada"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -164,7 +176,9 @@
     "equipment": "Barra e anilhas",
     "instructions": "Incline o tronco a partir do quadril e puxe a barra em direção ao abdômen, mantendo a coluna estável.",
     "imageUrl": "/exercises/remada-curvada.webp",
-    "aliases": [],
+    "aliases": [
+      "Remada Curvada (Barra)"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -197,7 +211,9 @@
     "equipment": "Barra em landmine e triângulo",
     "instructions": "Mantenha o quadril estável e leve o pegador em direção ao tronco sem arredondar a coluna.",
     "imageUrl": "/exercises/remada-cavalinho.webp",
-    "aliases": [],
+    "aliases": [
+      "Remada Cavalinho"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -231,7 +247,8 @@
     "instructions": "Eleve os halteres acima da cabeça mantendo o abdômen firme e sem arquear a lombar.",
     "imageUrl": "/exercises/desenvolvimento.webp",
     "aliases": [
-      "Desenvolvimento com halteres"
+      "Desenvolvimento com halteres",
+      "Desenvolvimento (Haltere)"
     ],
     "unit": "reps",
     "defaultReps": "8–12"
@@ -243,7 +260,9 @@
     "equipment": "Halteres",
     "instructions": "Eleve os braços para os lados até a altura dos ombros, mantendo leve flexão dos cotovelos.",
     "imageUrl": "/exercises/elevacao-lateral.webp",
-    "aliases": [],
+    "aliases": [
+      "Elevação Lateral (Haltere)"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -276,7 +295,10 @@
     "equipment": "Halteres",
     "instructions": "Eleve os halteres à frente até a altura dos ombros sem usar impulso do tronco.",
     "imageUrl": "/exercises/elevacao-frontal.webp",
-    "aliases": [],
+    "aliases": [
+      "Elevação Frontal (Haltere)",
+      "Elevação frontal"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -342,7 +364,10 @@
     "equipment": "Barra e anilhas",
     "instructions": "Mantenha os cotovelos próximos ao tronco e flexione os braços sem balançar o corpo.",
     "imageUrl": "/exercises/rosca-direta.webp",
-    "aliases": [],
+    "aliases": [
+      "Rosca Direta (Barra)",
+      "Rosca direta com barra"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -353,7 +378,9 @@
     "equipment": "Halteres",
     "instructions": "Mantenha as palmas voltadas uma para a outra e flexione os cotovelos sem mover os ombros.",
     "imageUrl": "/exercises/rosca-martelo.webp",
-    "aliases": [],
+    "aliases": [
+      "Rasca martelo"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -364,7 +391,10 @@
     "equipment": "Halteres",
     "instructions": "Flexione um braço de cada vez e gire a palma para cima durante a subida.",
     "imageUrl": "/exercises/rosca-alternada.webp",
-    "aliases": [],
+    "aliases": [
+      "Rosca Alternada (Halteres)",
+      "Rosca alternada com halteres"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -476,7 +506,9 @@
     "equipment": "Barra W e banco reto",
     "instructions": "Mantenha os braços elevados e flexione os cotovelos aproximando a barra da testa com controle.",
     "imageUrl": "/exercises/triceps-testa-barra-w.webp",
-    "aliases": [],
+    "aliases": [
+      "Tríceps Testa (Barra W)"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -487,7 +519,10 @@
     "equipment": "Polia alta e corda",
     "instructions": "Estenda os cotovelos e separe suavemente as pontas da corda ao final do movimento.",
     "imageUrl": "/exercises/triceps-corda.webp",
-    "aliases": [],
+    "aliases": [
+      "Tríceps Pulley (Corda)",
+      "Tríceps pulley com corda"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -564,7 +599,9 @@
     "equipment": "Barra e suporte",
     "instructions": "Mantenha os pés firmes, flexione quadris e joelhos e retorne sem perder o alinhamento do tronco.",
     "imageUrl": "/exercises/agachamento-livre.webp",
-    "aliases": [],
+    "aliases": [
+      "Agachamento Livre"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -575,7 +612,10 @@
     "equipment": "Leg press 45°",
     "instructions": "Apoie as costas e flexione os joelhos com controle, mantendo toda a planta dos pés na plataforma.",
     "imageUrl": "/exercises/leg-press.webp",
-    "aliases": [],
+    "aliases": [
+      "Leg Press 45º",
+      "Leg press 45°"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -586,7 +626,9 @@
     "equipment": "Máquina extensora",
     "instructions": "Ajuste o eixo da máquina ao joelho e estenda as pernas sem retirar o quadril do assento.",
     "imageUrl": "/exercises/cadeira-extensora.webp",
-    "aliases": [],
+    "aliases": [
+      "Cadeira Extensora"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -630,7 +672,9 @@
     "equipment": "Halteres",
     "instructions": "Dê um passo à frente e flexione os joelhos, mantendo o joelho da frente alinhado ao pé.",
     "imageUrl": "/exercises/afundo-halteres.webp",
-    "aliases": [],
+    "aliases": [
+      "Afundo"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -674,7 +718,9 @@
     "equipment": "Mesa flexora",
     "instructions": "Deite com o quadril apoiado e flexione os joelhos aproximando os calcanhares dos glúteos.",
     "imageUrl": "/exercises/mesa-flexora.webp",
-    "aliases": [],
+    "aliases": [
+      "Mesa Flexora"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -707,7 +753,10 @@
     "equipment": "Barra e anilhas",
     "instructions": "Leve o quadril para trás com leve flexão dos joelhos e mantenha a barra próxima às pernas.",
     "imageUrl": "/exercises/stiff-barra.webp",
-    "aliases": [],
+    "aliases": [
+      "Stiff (Barra ou Halter)",
+      "Stiff"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -784,7 +833,9 @@
     "equipment": "Barra e banco",
     "instructions": "Apoie a parte superior das costas no banco e eleve o quadril sem hiperestender a lombar.",
     "imageUrl": "/exercises/elevacao-pelvica.webp",
-    "aliases": [],
+    "aliases": [
+      "Elevação Pélvica (Hip Thrust)"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -817,7 +868,9 @@
     "equipment": "Máquina abdutora",
     "instructions": "Apoie as costas e afaste os joelhos contra os apoios sem retirar o quadril do assento.",
     "imageUrl": "/exercises/cadeira-abdutora.webp",
-    "aliases": [],
+    "aliases": [
+      "Cadeira Abdutora"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -894,7 +947,10 @@
     "equipment": "Halteres e degrau",
     "instructions": "Apoie a parte da frente dos pés e eleve os calcanhares com controle, mantendo os joelhos estáveis.",
     "imageUrl": "/exercises/panturrilha-em-pe.webp",
-    "aliases": ["Panturrilha em pé com halteres"],
+    "aliases": [
+      "Panturrilha em pé com halteres",
+      "Panturrilha em Pé"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -905,7 +961,10 @@
     "equipment": "Máquina de panturrilha sentado",
     "instructions": "Mantenha os joelhos flexionados e eleve os calcanhares sem perder o apoio da parte da frente dos pés.",
     "imageUrl": "/exercises/panturrilha-sentado.webp",
-    "aliases": [],
+    "aliases": [
+      "Panturrilha Sentada",
+      "Panturrilha sentada"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -1015,7 +1074,10 @@
     "equipment": "Colchonete",
     "instructions": "Apoie antebraços e pontas dos pés, mantendo quadril e tronco alinhados pelo tempo definido pelo professor.",
     "imageUrl": "/exercises/prancha.webp",
-    "aliases": [],
+    "aliases": [
+      "Prancha Abdominal",
+      "Prancha abdominal"
+    ],
     "unit": "seconds",
     "defaultReps": "30"
   },
@@ -1081,7 +1143,10 @@
     "equipment": "Máquina abdominal",
     "instructions": "Ajuste os apoios e flexione o tronco sem puxar o movimento apenas com os braços.",
     "imageUrl": "/exercises/abdominal-maquina.webp",
-    "aliases": [],
+    "aliases": [
+      "Abdominal Supra (Máquina)",
+      "Abdominal supra na máquina"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -1125,7 +1190,9 @@
     "equipment": "Barra W e anilhas",
     "instructions": "Segure a barra W nas regiões inclinadas, mantenha os cotovelos próximos ao tronco e flexione os braços sem balançar o corpo.",
     "imageUrl": "/exercises/rosca-direta-barra-w.webp",
-    "aliases": ["Rosca direto Barra W"],
+    "aliases": [
+      "Rosca direto Barra W"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -1147,7 +1214,10 @@
     "equipment": "Banco e peso corporal",
     "instructions": "Apoie o pé de trás no banco e mantenha o pé da frente firme no chão. Flexione a perna da frente com controle, sem carga externa, e repita do outro lado.",
     "imageUrl": "/exercises/agachamento-bulgaro-peso-corporal.webp",
-    "aliases": ["Búlgaro solo", "Búlgaro sem peso"],
+    "aliases": [
+      "Búlgaro solo",
+      "Búlgaro sem peso"
+    ],
     "unit": "reps",
     "defaultReps": "8–12"
   },
@@ -1158,8 +1228,97 @@
     "equipment": "Halteres",
     "instructions": "Com os braços estendidos ao lado do corpo, eleve os ombros e retorne com controle, mantendo a cabeça neutra e sem girar os ombros.",
     "imageUrl": "/exercises/encolhimento-ombros-halteres.webp",
-    "aliases": ["Encolhimento ombro"],
+    "aliases": [
+      "Encolhimento ombro",
+      "Encolhimento de Ombros (Halteres)",
+      "Encolhimento com halteres"
+    ],
     "unit": "reps",
     "defaultReps": "10–15"
+  },
+  {
+    "id": "forja:supino-inclinado-maquina",
+    "name": "Supino inclinado na máquina",
+    "muscleGroup": "Peito",
+    "equipment": "Máquina de supino inclinado",
+    "instructions": "Apoie as costas no encosto inclinado, mantenha os punhos alinhados e empurre os pegadores para cima e para a frente com controle.",
+    "imageUrl": "/exercises/supino-inclinado-maquina.webp",
+    "aliases": [
+      "supino inclinado máquina"
+    ],
+    "unit": "reps",
+    "defaultReps": "8"
+  },
+  {
+    "id": "forja:cardio-esteira-bike",
+    "name": "Cardio (Esteira/Bike)",
+    "muscleGroup": "Cardio",
+    "equipment": "Esteira ou bicicleta ergométrica",
+    "instructions": "Realize 20–30 minutos de esteira ou bicicleta, com intensidade moderada a alta conforme a prescrição.",
+    "imageUrl": "/exercises/cardio-esteira-bike.webp",
+    "aliases": [
+      "Cardio esteira ou bike",
+      "Cardio (esteira ou bicicleta)"
+    ],
+    "unit": "minutes",
+    "defaultReps": "20–30"
+  },
+  {
+    "id": "forja:remada-curvada-smith",
+    "name": "Remada curvada na máquina guiada",
+    "muscleGroup": "Costas",
+    "equipment": "Máquina Smith (barra guiada)",
+    "instructions": "Com a barra presa aos trilhos do Smith, incline o tronco mantendo a coluna neutra e puxe a barra em direção ao abdômen. Controle a descida.",
+    "imageUrl": "/exercises/remada-curvada-smith.webp",
+    "aliases": [
+      "Remada curvada no Smith",
+      "Remada guiada"
+    ],
+    "unit": "reps",
+    "defaultReps": "8–10"
+  },
+  {
+    "id": "forja:supino-inclinado-pegada-neutra",
+    "name": "Supino inclinado com halteres, pegada neutra",
+    "muscleGroup": "Peito",
+    "equipment": "Banco inclinado e halteres",
+    "instructions": "Mantenha as palmas voltadas uma para a outra durante o movimento.",
+    "imageUrl": "/exercises/supino-inclinado-pegada-neutra.webp",
+    "unit": "reps",
+    "defaultReps": "8–10",
+    "aliases": []
+  },
+  {
+    "id": "forja:desenvolvimento-halteres-pegada-neutra",
+    "name": "Desenvolvimento com halteres, pegada neutra",
+    "muscleGroup": "Ombros",
+    "equipment": "Banco e halteres",
+    "instructions": "Pressione os halteres com as palmas voltadas uma para a outra.",
+    "imageUrl": "/exercises/desenvolvimento-halteres-pegada-neutra.webp",
+    "unit": "reps",
+    "defaultReps": "8–10",
+    "aliases": []
+  },
+  {
+    "id": "forja:triceps-frances-unilateral-polia",
+    "name": "Tríceps francês unilateral no cabo",
+    "muscleGroup": "Tríceps",
+    "equipment": "Polia e pegador individual",
+    "instructions": "De costas para a polia, mantenha o cotovelo próximo à cabeça. Faça as repetições de cada lado.",
+    "imageUrl": "/exercises/triceps-frances-unilateral-polia.webp",
+    "unit": "reps",
+    "defaultReps": "12",
+    "aliases": []
+  },
+  {
+    "id": "forja:pallof-press",
+    "name": "Pallof press",
+    "muscleGroup": "Abdômen",
+    "equipment": "Polia e pegador individual",
+    "instructions": "Posicione-se de lado para a polia. Estenda as mãos à frente sem girar o tronco. Faça 10–12 repetições de cada lado em cada série.",
+    "imageUrl": "/exercises/pallof-press.webp",
+    "unit": "reps",
+    "defaultReps": "10–12",
+    "aliases": []
   }
 ]

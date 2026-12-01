@@ -1,0 +1,495 @@
+{
+  "source": "Prescrição ABCDE enviada por Henrique em 24/11/2026",
+  "workouts": [
+    {
+      "id": "henrique-20261124-a",
+      "name": "Treino A",
+      "subtitle": "Hipertrofia · Peito e Tríceps. Intervalo entre séries: 45 segundos. Progressão de carga. Duração da sessão estimada.",
+      "groups": [
+        "Peito",
+        "Tríceps"
+      ],
+      "muscle": "push",
+      "duration": 45,
+      "anatomyImageUrl": "/workouts/henrique-20261124-a.webp",
+      "exercises": [
+        {
+          "id": "supino-reto",
+          "libraryId": "forja:supino-reto",
+          "name": "Supino reto com barra",
+          "muscleGroup": "Peito",
+          "sets": 4,
+          "reps": "8–10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/supino-reto.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "supino-inclinado",
+          "libraryId": "forja:supino-inclinado",
+          "name": "Supino inclinado com halteres",
+          "muscleGroup": "Peito",
+          "sets": 3,
+          "reps": "10–12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/supino-inclinado.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "peck-deck",
+          "libraryId": "forja:peck-deck",
+          "name": "Crucifixo na máquina",
+          "muscleGroup": "Peito",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/peck-deck.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "triceps-testa-barra-w",
+          "libraryId": "forja:triceps-testa-barra-w",
+          "name": "Tríceps testa com barra W",
+          "muscleGroup": "Tríceps",
+          "sets": 3,
+          "reps": "10–12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/triceps-testa-barra-w.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "triceps-frances",
+          "libraryId": "forja:triceps-frances",
+          "name": "Tríceps francês",
+          "muscleGroup": "Tríceps",
+          "sets": 3,
+          "reps": "10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/triceps-frances.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "triceps-corda",
+          "libraryId": "forja:triceps-corda",
+          "name": "Tríceps pulley com corda",
+          "muscleGroup": "Tríceps",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/triceps-corda.webp",
+          "unit": "reps"
+        }
+      ]
+    },
+    {
+      "id": "henrique-20261124-b",
+      "name": "Treino B",
+      "subtitle": "Hipertrofia · Quadríceps e Panturrilhas e Abdômen. Intervalo entre séries: 45 segundos. Progressão de carga. Duração da sessão estimada.",
+      "groups": [
+        "Quadríceps",
+        "Panturrilhas",
+        "Abdômen"
+      ],
+      "muscle": "legs",
+      "duration": 45,
+      "anatomyImageUrl": "/workouts/henrique-20261124-b.webp",
+      "exercises": [
+        {
+          "id": "agachamento-livre",
+          "libraryId": "forja:agachamento-livre",
+          "name": "Agachamento livre",
+          "muscleGroup": "Quadríceps",
+          "sets": 4,
+          "reps": "8–10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/agachamento-livre.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "leg-press",
+          "libraryId": "forja:leg-press",
+          "name": "Leg press 45°",
+          "muscleGroup": "Quadríceps",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/leg-press.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "agachamento-hack",
+          "libraryId": "forja:agachamento-hack",
+          "name": "Agachamento hack",
+          "muscleGroup": "Quadríceps",
+          "sets": 3,
+          "reps": "10–12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/agachamento-hack.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "cadeira-extensora",
+          "libraryId": "forja:cadeira-extensora",
+          "name": "Cadeira extensora",
+          "muscleGroup": "Quadríceps",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/cadeira-extensora.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "panturrilha-em-pe",
+          "libraryId": "forja:panturrilha-em-pe",
+          "name": "Panturrilha em pé",
+          "muscleGroup": "Panturrilhas",
+          "sets": 3,
+          "reps": "15–20",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/panturrilha-em-pe.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "panturrilha-sentado",
+          "libraryId": "forja:panturrilha-sentado",
+          "name": "Panturrilha sentada",
+          "muscleGroup": "Panturrilhas",
+          "sets": 3,
+          "reps": "15–20",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/panturrilha-sentado.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "abdominal-maquina",
+          "libraryId": "forja:abdominal-maquina",
+          "name": "Abdominal na máquina",
+          "muscleGroup": "Abdômen",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/abdominal-maquina.webp",
+          "unit": "reps"
+        }
+      ]
+    },
+    {
+      "id": "henrique-20261124-c",
+      "name": "Treino C",
+      "subtitle": "Hipertrofia · Costas e Bíceps. Intervalo entre séries: 45 segundos. Progressão de carga. Duração da sessão estimada.",
+      "groups": [
+        "Costas",
+        "Bíceps"
+      ],
+      "muscle": "pull",
+      "duration": 45,
+      "anatomyImageUrl": "/workouts/henrique-20261124-c.webp",
+      "exercises": [
+        {
+          "id": "puxada-frontal",
+          "libraryId": "forja:puxada-frontal",
+          "name": "Puxada alta frontal",
+          "muscleGroup": "Costas",
+          "sets": 4,
+          "reps": "10–12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/puxada-frontal.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "remada-baixa",
+          "libraryId": "forja:remada-baixa",
+          "name": "Remada sentada",
+          "muscleGroup": "Costas",
+          "sets": 3,
+          "reps": "8–10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/remada-baixa.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "remada-curvada-smith",
+          "libraryId": "forja:remada-curvada-smith",
+          "name": "Remada curvada na máquina guiada",
+          "muscleGroup": "Costas",
+          "sets": 4,
+          "reps": "8–10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/remada-curvada-smith.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "rosca-direta",
+          "libraryId": "forja:rosca-direta",
+          "name": "Rosca direta com barra",
+          "muscleGroup": "Bíceps",
+          "sets": 3,
+          "reps": "10–12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/rosca-direta.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "rosca-alternada",
+          "libraryId": "forja:rosca-alternada",
+          "name": "Rosca alternada com halteres",
+          "muscleGroup": "Bíceps",
+          "sets": 3,
+          "reps": "12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "Cada braço.",
+          "imageUrl": "/exercises/rosca-alternada.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "rosca-martelo",
+          "libraryId": "forja:rosca-martelo",
+          "name": "Rosca martelo",
+          "muscleGroup": "Bíceps",
+          "sets": 3,
+          "reps": "15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/rosca-martelo.webp",
+          "unit": "reps"
+        }
+      ]
+    },
+    {
+      "id": "henrique-20261124-d",
+      "name": "Treino D",
+      "subtitle": "Hipertrofia · Ombros e Trapézio e Panturrilhas e Abdômen. Intervalo entre séries: 45 segundos. Progressão de carga. Duração da sessão estimada.",
+      "groups": [
+        "Ombros",
+        "Trapézio",
+        "Panturrilhas",
+        "Abdômen"
+      ],
+      "muscle": "push",
+      "duration": 50,
+      "anatomyImageUrl": "/workouts/henrique-2026-d.webp",
+      "exercises": [
+        {
+          "id": "desenvolvimento",
+          "libraryId": "forja:desenvolvimento",
+          "name": "Desenvolvimento com halteres",
+          "muscleGroup": "Ombros",
+          "sets": 4,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/desenvolvimento.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "elevacao-frontal",
+          "libraryId": "forja:elevacao-frontal",
+          "name": "Elevação frontal",
+          "muscleGroup": "Ombros",
+          "sets": 4,
+          "reps": "8–10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/elevacao-frontal.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "elevacao-lateral",
+          "libraryId": "forja:elevacao-lateral",
+          "name": "Elevação lateral",
+          "muscleGroup": "Ombros",
+          "sets": 4,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/elevacao-lateral.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "encolhimento-ombros-halteres",
+          "libraryId": "forja:encolhimento-ombros-halteres",
+          "name": "Encolhimento com halteres",
+          "muscleGroup": "Trapézio",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/encolhimento-ombros-halteres.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "panturrilha-em-pe",
+          "libraryId": "forja:panturrilha-em-pe",
+          "name": "Panturrilha em pé",
+          "muscleGroup": "Panturrilhas",
+          "sets": 4,
+          "reps": "15–20",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/panturrilha-em-pe.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "abdominal-maquina",
+          "libraryId": "forja:abdominal-maquina",
+          "name": "Abdominal supra na máquina",
+          "muscleGroup": "Abdômen",
+          "sets": 3,
+          "reps": "15–20",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/abdominal-maquina.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "prancha",
+          "libraryId": "forja:prancha",
+          "name": "Prancha abdominal",
+          "muscleGroup": "Abdômen",
+          "sets": 3,
+          "reps": "45–60",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/prancha.webp",
+          "unit": "seconds"
+        }
+      ]
+    },
+    {
+      "id": "henrique-20261124-e",
+      "name": "Treino E",
+      "subtitle": "Hipertrofia · Posteriores de coxa e Glúteos e Cardio. Intervalo entre séries: 45 segundos. Progressão de carga. Duração da sessão estimada.",
+      "groups": [
+        "Posteriores de coxa",
+        "Glúteos",
+        "Cardio"
+      ],
+      "muscle": "legs",
+      "duration": 60,
+      "anatomyImageUrl": "/workouts/henrique-2026-e.webp",
+      "exercises": [
+        {
+          "id": "stiff-barra",
+          "libraryId": "forja:stiff-barra",
+          "name": "Stiff",
+          "muscleGroup": "Posteriores de coxa",
+          "sets": 4,
+          "reps": "8–10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/stiff-barra.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "mesa-flexora",
+          "libraryId": "forja:mesa-flexora",
+          "name": "Mesa flexora",
+          "muscleGroup": "Posteriores de coxa",
+          "sets": 3,
+          "reps": "12–15",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/mesa-flexora.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "cadeira-flexora",
+          "libraryId": "forja:cadeira-flexora",
+          "name": "Cadeira flexora",
+          "muscleGroup": "Posteriores de coxa",
+          "sets": 4,
+          "reps": "10",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/cadeira-flexora.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "elevacao-pelvica",
+          "libraryId": "forja:elevacao-pelvica",
+          "name": "Elevação pélvica",
+          "muscleGroup": "Glúteos",
+          "sets": 3,
+          "reps": "10–12",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/elevacao-pelvica.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "cadeira-abdutora",
+          "libraryId": "forja:cadeira-abdutora",
+          "name": "Cadeira abdutora",
+          "muscleGroup": "Glúteos",
+          "sets": 3,
+          "reps": "15–20",
+          "load": 0,
+          "rest": 45,
+          "instructions": "",
+          "imageUrl": "/exercises/cadeira-abdutora.webp",
+          "unit": "reps"
+        },
+        {
+          "id": "cardio-esteira-bike",
+          "libraryId": "forja:cardio-esteira-bike",
+          "name": "Cardio (esteira ou bicicleta)",
+          "muscleGroup": "Cardio",
+          "sets": 1,
+          "reps": "20–30",
+          "load": 0,
+          "rest": 0,
+          "instructions": "Intensidade moderada a alta.",
+          "imageUrl": "/exercises/cardio-esteira-bike.webp",
+          "unit": "minutes"
+        }
+      ]
+    }
+  ]
+}

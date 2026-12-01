@@ -260,6 +260,7 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
           <Home data={data} navigate={navigate} start={start} />
         ) : page === "workouts" ? (
           <Workouts workouts={data.workouts} navigate={navigate}
+            restAfterCycle={data.workoutPrescription?.restAfterCycle}
             activeWorkoutName={data.activeSession?.workout.name} />
         ) : page.startsWith("workout/") && currentWorkout ? (
           <WorkoutDetails
