@@ -31,7 +31,6 @@ export default function TeacherApp({ teacherId, route, leave }: { teacherId: str
   const refresh = async () => { try { setSnapshot(await repository.read()); setError(""); } catch (reason) { setError((reason as Error).message); } };
   const perform = async (action: () => Promise<unknown>) => { try { await action(); await refresh(); setNotice("Alteração salva no servidor."); } catch (reason) { setError((reason as Error).message); } };
   useEffect(() => { void refresh(); }, [repository]);
-  useEffect(() => { const previous = document.documentElement.dataset.theme; document.documentElement.dataset.theme = "dark"; return () => { document.documentElement.dataset.theme = previous; }; }, []);
   useEffect(() => { setMenu(false); setNotice(""); window.scrollTo(0, 0); }, [route]);
   let content: ReactNode = null;
   if (snapshot) {

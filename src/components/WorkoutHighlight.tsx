@@ -19,7 +19,7 @@ export function WorkoutHighlight({ workout, session, now, start }: {
       <header className="workout-highlight-heading">
         <span className="workout-highlight-status">
           <span className="pulse-dot" />
-          {session ? "Treino em andamento" : "Seu próximo treino"}
+          {session?.startedAt ? "Treino em andamento" : "Seu próximo treino"}
         </span>
         <h2>{workout.name}</h2>
       </header>
@@ -45,7 +45,7 @@ export function WorkoutHighlight({ workout, session, now, start }: {
         </div>
         <button className="button primary" onClick={() => start(workout)}>
           <Play size={17} fill="currentColor" />
-          {session ? "Continuar treino" : "Iniciar treino"}
+          {session?.startedAt ? "Continuar treino" : "Iniciar treino"}
           <ArrowRight size={18} />
         </button>
       </div>

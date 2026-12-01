@@ -1,6 +1,7 @@
 import { api, ApiError } from './auth';
 import type { AuthSession } from './auth';
 import type { AppData,Workout } from './types';
+import { expireInactiveSession } from './sessionLogic';
 export const LEGACY_STUDENT_KEY='meu-treino:v1:henrique-local';
 export const LEGACY_TEACHER_KEY='tatugym:dev:teacher-workspace:v1';
 type StudentState={data:AppData;checkins:Record<string,true>;revision:number;assignedPlans?:Workout[]};
@@ -10,6 +11,13 @@ let saving:Promise<void>|null=null;
 let generation=0;
 let error='';
 const pendingKey=()=>`forja:pending:${userId}`;
+const preservedPendingPrefix=(id:string)=>`forja:preserved-pending:${id}:`;
+function preservePending(original:string) {
+  // Write the exact backup before retiring this draft from automatic saving.
+  const backupKey=`${preservedPendingPrefix(userId)}${Date.now()}:${Math.random().toString(36).slice(2)}`;
+  localStorage.setItem(backupKey,original);
+  if(localStorage.getItem(pendingKey())===original) localStorage.removeItem(pendingKey());
+}
 const emit=()=>window.dispatchEvent(new Event('forja:data'));
 export const readStudent=()=>state;
 export function viewStudent() {
@@ -25,7 +33,7 @@ export function viewStudent() {
 }
 export const persistenceError=()=>error;
 export function exportPreservedData(session:AuthSession) {
-  const keys=Object.keys(localStorage).filter(key=>key===`forja:pending:${session.userId}`||(session.role==='ALUNO'&&session.login==='henrique'&&(key===LEGACY_STUDENT_KEY||key.startsWith(`${LEGACY_STUDENT_KEY}:`))));
+  const keys=Object.keys(localStorage).filter(key=>key===`forja:pending:${session.userId}`||key.startsWith(preservedPendingPrefix(session.userId))||(session.role==='ALUNO'&&session.login==='henrique'&&(key===LEGACY_STUDENT_KEY||key.startsWith(`${LEGACY_STUDENT_KEY}:`))));
   const backup={exportedAt:new Date().toISOString(),records:Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]))};
   if(session.role==='PROFESSOR') {
     const raw=localStorage.getItem(LEGACY_TEACHER_KEY);
@@ -59,6 +67,7 @@ export async function prepareData(session:AuthSession): Promise<string | undefin
   state=await api<StudentState>('student');
   let localDataNotice: string | undefined;
   if(raw || checkRaw) {
+    try {
     const original={data:raw?JSON.parse(raw):state.data,checkins:checkRaw?JSON.parse(checkRaw):{}};
     const marker=`forja:migrated:${userId}:${await digest(JSON.stringify(original))}`;
     if(!localStorage.getItem(marker)) {
@@ -76,14 +85,36 @@ export async function prepareData(session:AuthSession): Promise<string | undefin
       }
       state=verified;
     }
+    } catch(reason) {
+      // A legacy backup is optional; invalid data must not revoke a valid login.
+      // Authentication and service errors still stop loading normally.
+      if(!(reason instanceof SyntaxError) && !(reason instanceof ApiError && [400,422].includes(reason.status))) throw reason;
+      localDataNotice='Dados da conta em uso. Não foi possível importar a cópia antiga deste dispositivo. O original foi preservado; exporte a cópia local para conciliar.';
+    }
   }
   const pending=localStorage.getItem(pendingKey());
   if(pending) {
-    const draft=JSON.parse(pending) as StudentState;
-    if(canonical(draft.data)===canonical(state.data)&&canonical(draft.checkins)===canonical(state.checkins)) localStorage.removeItem(pendingKey());
-    else if(draft.revision===state.revision) {state=draft;generation++;await flushStudent();if(error) throw new Error(error);}
-    else throw new Error('Há alterações locais pendentes e dados mais recentes no servidor. A cópia pendente foi preservada; exporte-a antes de conciliar.');
+    try {
+      const draft=JSON.parse(pending) as StudentState|null;
+      if(!draft || typeof draft!=='object') preservePending(pending);
+      else if(canonical(draft.data)===canonical(state.data)&&canonical(draft.checkins)===canonical(state.checkins)) localStorage.removeItem(pendingKey());
+      else if(draft.revision===state.revision) {
+        // Keep the verified server state until the API accepts the local draft.
+        const saved=await api<{revision:number;data?:AppData;assignedPlans?:Workout[]}>('student',draft);
+        state={...state,data:saved.data??draft.data,checkins:draft.checkins,revision:saved.revision,assignedPlans:saved.assignedPlans??state.assignedPlans};
+        if(localStorage.getItem(pendingKey())===pending) localStorage.removeItem(pendingKey());
+      } else preservePending(pending);
+    } catch(reason) {
+      if(!(reason instanceof SyntaxError) && !(reason instanceof ApiError && [400,409,422].includes(reason.status))) throw reason;
+      if(reason instanceof ApiError && reason.status===409) state=await api<StudentState>('student');
+      preservePending(pending);
+    }
   }
+  if(Object.keys(localStorage).some(key=>key.startsWith(preservedPendingPrefix(userId)))) {
+    localDataNotice='Dados da conta em uso. Alterações locais pendentes foram preservadas em uma cópia separada. Exporte a cópia local para conciliar.';
+  }
+  const current = expireInactiveSession(state.data);
+  if (current !== state.data) updateStudent(current);
   return localDataNotice;
 }
 function canonical(value:unknown):string {

@@ -2,25 +2,21 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import {
   Bell,
-  Check,
   Download,
   HardDrive,
   LogOut,
-  Monitor,
   Moon,
   ShieldCheck,
   Smartphone,
-  Sun,
   Trash2,
   TrendingUp,
 } from "lucide-react";
-import type { AppData, Theme } from "../types";
+import type { AppData } from "../types";
 import { version } from "../../package.json";
 import { Brand, Modal, PageHeader, RowLink, SectionTitle } from "../components/UI";
 
 export default function Profile({
   data,
-  setTheme,
   navigate,
   reset,
   install,
@@ -28,7 +24,6 @@ export default function Profile({
   localDataNotice,
 }: {
   data: AppData;
-  setTheme: (theme: Theme) => void;
   navigate: (page: string) => void;
   reset: () => void;
   install?: () => void;
@@ -94,28 +89,12 @@ export default function Profile({
         <div>
           <SectionTitle title="Aparência" />
           <section className="panel theme-panel">
-            <p className="muted">Escolha o tema que combina com seu momento.</p>
-            <div className="theme-options">
-              {(
-                [
-                  { id: "light", name: "Claro", icon: Sun },
-                  { id: "dark", name: "Escuro", icon: Moon },
-                  { id: "system", name: "Automático", icon: Monitor },
-                ] as const
-              ).map(({ id, name, icon: Icon }) => (
-                <button
-                  className={data.theme === id ? "selected" : ""}
-                  key={id}
-                  aria-pressed={data.theme === id}
-                  onClick={() => setTheme(id)}
-                >
-                  <Icon size={22} />
-                  <span>{name}</span>
-                  {data.theme === id && (
-                    <Check size={12} className="theme-check" />
-                  )}
-                </button>
-              ))}
+            <div className="setting-static">
+              <span className="tile-icon"><Moon size={21} /></span>
+              <span>
+                <strong>Escuro</strong>
+                <small>O FORJA mantém sempre sua identidade escura.</small>
+              </span>
             </div>
           </section>
           <SectionTitle title="Preferências" />

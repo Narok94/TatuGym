@@ -10,7 +10,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import type { Meal, Session as SessionType, Workout } from "./types";
-import { isComplete, previousDrafts, selectExercise, signalRestEnd } from "./sessionLogic";
+import { expireInactiveSession, finishActiveSession, isComplete, previousDrafts, selectExercise, sessionInteraction, signalRestEnd } from "./sessionLogic";
 import { createInitialData } from "./data";
 import { localDate, uid, useAppData } from "./store";
 import { Anatomy } from "./components/Anatomy";
@@ -71,20 +71,6 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
       window.removeEventListener("beforeinstallprompt", prompt);
     };
   }, []);
-  useEffect(() => {
-    const query = matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => {
-      const dark =
-        data.theme === "dark" || (data.theme === "system" && query.matches);
-      document.documentElement.dataset.theme = dark ? "dark" : "light";
-      document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", dark ? "#101416" : "#f6f7f8");
-    };
-    apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
-  }, [data.theme]);
   const navigate = (next: string) => {
     if (readPage() === next) {
       setPage(next);
@@ -92,43 +78,57 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
       window.scrollTo(0, 0);
     } else location.hash = next;
   };
-  const startNew = (workout: Workout, exerciseId?: string) => {
-    const session: SessionType = {
-      id: uid(),
-      workout: structuredClone(workout),
-      startedAt: new Date().toISOString(),
-      currentExercise: Math.max(0, workout.exercises.findIndex(e => e.id === exerciseId)),
-      sets: [],
-      drafts: previousDrafts(workout, data.history),
-      rest: { remaining: 0, endsAt: null },
-    };
-    setData((d) => ({ ...d, activeSession: session }));
-    navigate("session");
-  };
-  const start = (workout: Workout, exerciseId?: string) => {
-    if (data.activeSession) {
-      if (data.activeSession.workout.id === workout.id) {
-        if (exerciseId) updateSession(s => selectExercise(s, s.workout.exercises.findIndex(e => e.id === exerciseId)));
-        navigate("session");
-      } else {
+  const start = (workout: Workout, exerciseId?: string, replaceSessionId?: string) => {
+    let opened = false;
+    setData(current => {
+      const now = Date.now();
+      const d = expireInactiveSession(current, now);
+      const active = d.activeSession;
+      if (active && active.workout.id !== workout.id && active.id !== replaceSessionId) {
         setPendingExerciseId(exerciseId);
         setStartConflict(workout);
+        return d;
       }
-    } else startNew(workout, exerciseId);
+      opened = true;
+      if (active && active.workout.id === workout.id) {
+        const session = exerciseId ? selectExercise(active, active.workout.exercises.findIndex(e => e.id === exerciseId)) : active;
+        return { ...d, activeSession: sessionInteraction(session, exerciseId === undefined, now) };
+      }
+      return { ...d, activeSession: {
+        id: uid(), workout: structuredClone(workout),
+        startedAt: exerciseId === undefined ? new Date(now).toISOString() : null,
+        lastInteractionAt: new Date(now).toISOString(),
+        currentExercise: Math.max(0, workout.exercises.findIndex(e => e.id === exerciseId)),
+        sets: [], drafts: previousDrafts(workout, d.history), rest: { remaining: 0, endsAt: null },
+      } };
+    });
+    if (opened) navigate("session");
   };
-  const updateSession = (fn: (session: SessionType) => SessionType) =>
-    setData((d) =>
-      d.activeSession ? { ...d, activeSession: fn(d.activeSession) } : d,
-    );
+  const updateSession = (fn: (session: SessionType) => SessionType, activate = false) =>
+    setData(current => {
+      const now = Date.now();
+      const d = expireInactiveSession(current, now);
+      if (!d.activeSession || d.activeSession.id !== data.activeSession?.id) return d;
+      return { ...d, activeSession: sessionInteraction(fn(d.activeSession), activate, now) };
+    });
+  useEffect(() => {
+    const check = () => setData(d => expireInactiveSession(d));
+    const timer = window.setInterval(check, 1000);
+    window.addEventListener("pageshow", check);
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    check();
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("pageshow", check);
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [setData]);
   useEffect(() => {
     if (!data.activeSession || !isComplete(data.activeSession)) return;
     const session = data.activeSession;
-    setData(d => d.activeSession?.id !== session.id ? d : {
-      ...d, activeSession: null,
-      history: d.history.some(h => h.id === session.id) ? d.history : [{
-        ...d.activeSession, finishedAt: new Date().toISOString(), rest: { remaining: 0, endsAt: null },
-      }, ...d.history],
-    });
+    setData(d => d.activeSession?.id !== session.id ? d : finishActiveSession(d));
     setFinished({ name: session.workout.name, sets: session.sets.length });
     navigate("progress");
   }, [data.activeSession, setData]);
@@ -140,11 +140,14 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
     const check = () => {
       if (Date.now() < restDeadline) return;
       window.clearInterval(timer);
-      signalRestEnd();
-      setRestNotice(true);
-      setData(d => !d.activeSession || d.activeSession.rest.endsAt !== restDeadline ? d : {
-        ...d, activeSession: { ...d.activeSession, rest: { remaining: 0, endsAt: null } },
+      let signaled = false;
+      setData(current => {
+        const d = expireInactiveSession(current);
+        if (!d.activeSession || d.activeSession.rest.endsAt !== restDeadline) return d;
+        signaled = true;
+        return { ...d, activeSession: { ...d.activeSession, rest: { remaining: 0, endsAt: null } } };
       });
+      if (signaled) { signalRestEnd(); setRestNotice(true); }
     };
     const timer = window.setInterval(check, 250);
     check();
@@ -155,6 +158,12 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
     const timer = window.setTimeout(() => setRestNotice(false), 6000);
     return () => window.clearTimeout(timer);
   }, [restNotice]);
+  useEffect(() => {
+    if (data.activeSession) return;
+    setFinishModal(false);
+    setStartConflict(null);
+    setRestNotice(false);
+  }, [data.activeSession?.id]);
   const currentWorkout = data.workouts.find((w) => w.id === page.split("/")[1]);
   if (!data.welcomed)
     return (
@@ -261,7 +270,7 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
         ) : page === "workouts" ? (
           <Workouts workouts={data.workouts} navigate={navigate}
             restAfterCycle={data.workoutPrescription?.restAfterCycle}
-            activeWorkoutName={data.activeSession?.workout.name} />
+            activeWorkoutName={data.activeSession?.startedAt ? data.activeSession.workout.name : undefined} />
         ) : page.startsWith("workout/") && currentWorkout ? (
           <WorkoutDetails
             workout={currentWorkout}
@@ -326,7 +335,6 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
             localDataNotice={localDataNotice}
             onLogout={onLogout}
             navigate={navigate}
-            setTheme={(theme) => setData((d) => ({ ...d, theme }))}
             reset={() => {
               setData({ ...createInitialData(), user:data.user, welcomed: true });
               navigate("home");
@@ -384,6 +392,7 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
             <button
               className="button primary"
               onClick={() => {
+                updateSession(s => s);
                 setStartConflict(null);
                 navigate("session");
               }}
@@ -393,7 +402,7 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
             <button
               className="button secondary"
               onClick={() => {
-                startNew(startConflict, pendingExerciseId);
+                start(startConflict, pendingExerciseId, data.activeSession?.id);
                 setStartConflict(null);
               }}
             >
@@ -403,7 +412,7 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
         </Modal>
       )}
       {finishModal && data.activeSession && (
-        <Modal title="Finalizar treino?" onClose={() => setFinishModal(false)}>
+        <Modal title="Finalizar treino?" onClose={() => { updateSession(s => s); setFinishModal(false); }}>
           <p className="muted">
             Você registrou {data.activeSession.sets.length} de{" "}
             {data.activeSession.workout.exercises.reduce(
@@ -418,18 +427,10 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
               className="button primary"
               onClick={() => {
                 const session = data.activeSession!;
-                setData((d) => d.activeSession?.id !== session.id ? d : ({
-                  ...d,
-                  activeSession: null,
-                  history: [
-                    {
-                      ...session,
-                      finishedAt: new Date().toISOString(),
-                      rest: { remaining: 0, endsAt: null },
-                    },
-                    ...d.history,
-                  ],
-                }));
+                setData(d => {
+                  const current = expireInactiveSession(d);
+                  return current.activeSession?.id !== session.id ? current : finishActiveSession(current);
+                });
                 setFinishModal(false);
                 setFinished({
                   name: session.workout.name,
@@ -443,7 +444,7 @@ export default function App({ onLogout, localDataNotice, cardioEnabled = false }
             </button>
             <button
               className="button secondary"
-              onClick={() => setFinishModal(false)}
+              onClick={() => { updateSession(s => s); setFinishModal(false); }}
             >
               Continuar treinando
             </button>

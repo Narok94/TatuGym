@@ -71,9 +71,10 @@ export default function AppRoot() {
     try { if(session?.role==='ALUNO' && !session.mustChangePassword) await flushStudent(); await auth.logout(); setError(""); setSession(null); location.hash = "login"; }
     catch { const message="Não foi possível encerrar a sessão. Tente sair novamente.";setError(message);if(session?.mustChangePassword) throw new Error(message); }
   };
-  if (!session) return <>{error && <div className="storage-error"><p role="alert">{error}</p>{auth.readSession() && <button className="button secondary" onClick={()=>{const current=auth.readSession();if(current)exportPreservedData(current);}}>Exportar dados preservados</button>}</div>}<LoginScreen mode={auth.mode} onLogin={async (login, password) => {
+  if (!session) return <>{error && auth.readSession() && <div className="storage-error"><button className="button secondary" onClick={()=>{const current=auth.readSession();if(current)exportPreservedData(current);}}>Exportar dados preservados</button></div>}<LoginScreen mode={auth.mode} message={error} onLogin={async (login, password) => {
+    setError('');
     const next = await auth.login(login, password);
-    try {setLocalDataNotice(await prepareData(next));}catch(reason){setError((reason as Error).message);return;}
+    try {setLocalDataNotice(await prepareData(next));}catch(reason){setError((reason as Error).message);throw reason;}
     setError(''); setSession(next);
     location.hash = next.mustChangePassword ? 'alterar-senha' : next.role === "PROFESSOR" ? "professor/dashboard" : "home";
   }} /></>;

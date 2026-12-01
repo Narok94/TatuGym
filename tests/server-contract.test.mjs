@@ -5,12 +5,46 @@ import { importStudent,studentRead,studentWrite } from '../server/data.mjs';
 import { teacherRead,teacherMutation,importTeacher } from '../server/teacher.mjs';
 import catalog from '../shared/exercise-catalog.json' with {type:'json'};
 import { verifyPassword } from '../server/password.mjs';
+import { updateHenriqueWorkouts } from '../scripts/update-henrique-workouts.mjs';
 const rollback=Symbol('rollback');
 async function isolated(action) {
   assert.match(process.env.FORJA_TEST_SCHEMA||'',/^forja_test_/);
   try {await transaction(async db=>{await action(db);throw rollback;});}catch(error){if(error!==rollback)throw error;}
 }
 after(async()=>{await database().end();});
+test('Henrique ABCDE replaces old workouts and prevents stale clients restoring them',()=>isolated(async db=>{
+  const user=(await db.query("SELECT id,login,name,role FROM forja.users WHERE login='henrique'")).rows[0];
+  const before=await studentRead(db,user);
+  const oldWorkout={id:'previous-plan',name:'Ficha anterior',subtitle:'Anterior',groups:['Peito'],duration:30,muscle:'push',exercises:[{id:'previous-exercise',name:'Supino reto',sets:3,reps:'8',load:20,rest:90}]};
+  const data={...before.data,workouts:[oldWorkout],activeSession:{id:'preserve-session',workout:oldWorkout,startedAt:'2026-11-23T12:00:00Z',currentExercise:0,sets:[],rest:{endsAt:null,remaining:0}},weights:[{id:'preserve-weight',date:'2026-11-23',value:80}]};
+  await studentWrite(db,user,{...before,data,checkins:{'2026-11-23':true}});
+  const saved=await studentRead(db,user);
+  const unrelated=(await db.query('SELECT owner_id,id,data,archived FROM forja.workouts WHERE owner_id<>$1 AND student_id<>$2 ORDER BY owner_id,id',[user.id,user.id])).rows;
+  assert.equal((await updateHenriqueWorkouts(db)).applied,false);
+  assert.deepEqual(await studentRead(db,user),saved);
+  await updateHenriqueWorkouts(db,{apply:true});
+  const actual=await studentRead(db,user);
+  assert.equal(actual.data.workouts.length,0);
+  assert.equal(actual.assignedPlans.length,5);
+  assert.equal(actual.data.activeSession,null);
+  assert.deepEqual(actual.data.history,saved.data.history);
+  assert.deepEqual(actual.data.weights,saved.data.weights);
+  assert.deepEqual(actual.data.meals,saved.data.meals);
+  assert.deepEqual(actual.checkins,saved.checkins);
+  assert.equal(actual.assignedPlans.find(p=>p.name==='Treino E').exercises.at(-1).unit,'minutes');
+  assert.equal(actual.assignedPlans.find(p=>p.name==='Treino D').exercises.at(-1).unit,'seconds');
+  assert.ok(actual.assignedPlans.every(p=>p.anatomyImageUrl?.startsWith('/workouts/')));
+  assert.deepEqual((await db.query('SELECT owner_id,id,data,archived FROM forja.workouts WHERE owner_id<>$1 AND student_id<>$2 ORDER BY owner_id,id',[user.id,user.id])).rows,unrelated);
+  await studentWrite(db,user,{...saved,revision:actual.revision});
+  const protectedState=await studentRead(db,user);
+  assert.equal(protectedState.data.workouts.length,0);
+  assert.equal(protectedState.data.activeSession,null);
+  assert.equal(protectedState.data.workoutPrescription.id,'henrique-abcde-2026-11-24');
+  assert.deepEqual(protectedState.data.history,saved.data.history);
+  assert.equal(protectedState.assignedPlans.length,5);
+  assert.equal((await updateHenriqueWorkouts(db,{apply:true})).alreadyApplied,true);
+  assert.deepEqual(await studentRead(db,user),protectedState);
+}));
 test('teacher creates and resets student credentials without leaking passwords or changing student records',()=>isolated(async db=>{
   const teacher=(await db.query("SELECT * FROM forja.users WHERE login='professor'")).rows[0];
   const other=(await db.query("SELECT * FROM forja.users WHERE login='professor2'")).rows[0];

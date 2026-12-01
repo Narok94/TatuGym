@@ -1,4 +1,29 @@
-import type { Session, Workout, WorkoutRecord } from "./types";
+import type { AppData, Session, Workout, WorkoutRecord } from "./types";
+
+export const SESSION_IDLE_MS = 60 * 60 * 1000;
+export function sessionIdleDeadline(session: Session) {
+  // Older sessions have no activity field; preserve their last recorded work.
+  const timestamps = [session.lastInteractionAt, session.startedAt, ...session.sets.map(set => set.completedAt)]
+    .map(value => value ? Date.parse(value) : NaN).filter(Number.isFinite);
+  return timestamps.length ? Math.max(...timestamps) + SESSION_IDLE_MS : Infinity;
+}
+export function sessionInteraction(session: Session, activate = false, now = Date.now()): Session {
+  const timestamp = new Date(now).toISOString();
+  return { ...session, startedAt: session.startedAt ?? (activate ? timestamp : null), lastInteractionAt: timestamp };
+}
+export function finishActiveSession(data: AppData, now = Date.now()): AppData {
+  const session = data.activeSession;
+  if (!session) return data;
+  return { ...data, activeSession: null,
+    history: data.history.some(record => record.id === session.id) ? data.history : [
+      { ...session, finishedAt: new Date(now).toISOString(), rest: emptyRest() }, ...data.history,
+    ],
+  };
+}
+export function expireInactiveSession(data: AppData, now = Date.now()): AppData {
+  const deadline = data.activeSession ? sessionIdleDeadline(data.activeSession) : Infinity;
+  return now >= deadline ? finishActiveSession(data, deadline) : data;
+}
 
 export function lastExerciseSets(history: WorkoutRecord[], workoutId: string, exerciseId: string) {
   const records = history.filter(record => record?.workout?.id === workoutId && Array.isArray(record.sets));

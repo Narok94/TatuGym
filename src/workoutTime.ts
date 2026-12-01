@@ -1,4 +1,5 @@
-export function workoutElapsedSeconds(workout: { startedAt: string; finishedAt?: string }, now = Date.now()) {
+export function workoutElapsedSeconds(workout: { startedAt: string | null; finishedAt?: string }, now = Date.now()) {
+  if (!workout.startedAt) return 0;
   const start = Date.parse(workout.startedAt);
   const end = workout.finishedAt === undefined ? now : Date.parse(workout.finishedAt);
   if (!Number.isFinite(start) || !Number.isFinite(end)) return 0;

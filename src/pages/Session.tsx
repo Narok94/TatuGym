@@ -9,7 +9,7 @@ import { completeSet, editSet, undoSet, emptyRest, lastExerciseSets, nextSet, se
 export default function Session({ session, history, update, back, finish }: {
   session: SessionType;
   history: WorkoutRecord[];
-  update: (fn: (s: SessionType) => SessionType) => void;
+  update: (fn: (s: SessionType) => SessionType, activate?: boolean) => void;
   back: () => void;
   finish: () => void;
 }) {
@@ -18,6 +18,8 @@ export default function Session({ session, history, update, back, finish }: {
   const [locked, setLocked] = useState(false);
   const [emptyField, setEmptyField] = useState<string | null>(null);
   const lockUntil = useRef(0);
+  const interact = () => update(s => s);
+  const leave = () => { interact(); back(); };
   useEffect(() => {
     const timer = window.setInterval(() => {
       setNow(Date.now());
@@ -43,7 +45,7 @@ export default function Session({ session, history, update, back, finish }: {
   function draft(field: "load" | "reps", value: string) {
     setEmptyField(value === "" ? `${key}:${field}` : null);
     // Keep an empty edit local; preserve the last saved number until replaced.
-    if (value === "") return;
+    if (value === "") { interact(); return; }
     if (recorded && index !== undefined) {
       update(s => editSet(s, exercise.id, index, field === "load" ? Number(value) : values.load, field === "reps" ? Number(value) : values.reps));
       return;
@@ -56,13 +58,13 @@ export default function Session({ session, history, update, back, finish }: {
     setLocked(true);
     unlockRestAudio();
     setNow(Date.now());
-    update(s => completeSet(s, exercise.id, index, values.load, values.reps));
+    update(s => completeSet(s, exercise.id, index, values.load, values.reps), true);
   }
   return <section className="execution" aria-label="Execução do treino">
     <header className="execution-header">
-      <button className="execution-icon" aria-label="Voltar" onClick={back}><ArrowLeft /></button>
+      <button className="execution-icon" aria-label="Voltar" onClick={leave}><ArrowLeft /></button>
       <div><h1>{exercise.name}</h1><p aria-live="polite">{index === undefined ? "Exercício concluído" : `Série ${index + 1} de ${exercise.sets}`}</p></div>
-      <button className="execution-icon" aria-label="Lista de exercícios" onClick={() => setShowList(true)}><List /></button>
+      <button className="execution-icon" aria-label="Lista de exercícios" onClick={() => { interact(); setShowList(true); }}><List /></button>
       <div className="workout-elapsed" role="timer" aria-label="Tempo total de treino" aria-live="off">
         <span>Tempo de treino</span><strong>{formatWorkoutDuration(workoutElapsedSeconds(session, now))}</strong>
       </div>
@@ -82,13 +84,13 @@ export default function Session({ session, history, update, back, finish }: {
       <button className="execution-icon previous" disabled={currentExercise === 0} aria-label="Exercício anterior" onClick={() => move(currentExercise - 1)}><ChevronLeft /></button>
       <button className="execution-icon next" disabled={currentExercise === workout.exercises.length - 1} aria-label="Próximo exercício" onClick={() => move(currentExercise + 1)}><ChevronRight /></button>
     </div>
-    {exercise.instructions && <details className="execution-guidance"><summary>Orientações do exercício</summary><p>{exercise.instructions}</p></details>}
+    {exercise.instructions && <details className="execution-guidance"><summary onClick={interact}>Orientações do exercício</summary><p>{exercise.instructions}</p></details>}
     <div className="execution-values" key={key}>
       <label><input aria-label={exercise.unit === 'minutes' ? 'Minutos da série atual' : exercise.unit === 'seconds' ? 'Segundos da série atual' : 'Repetições da série atual'} type="number" inputMode="numeric" min="1" max="999" step="1" disabled={index === undefined} value={emptyField === `${key}:reps` || Number.isNaN(values.reps) ? "" : values.reps}
-        onFocus={e => { if (e.currentTarget.value === "0") draft("reps", ""); else e.currentTarget.select(); }}
+        onClick={interact} onFocus={e => { if (e.currentTarget.value === "0") setEmptyField(`${key}:reps`); else e.currentTarget.select(); }}
         onBlur={() => setEmptyField(null)} onChange={e => draft("reps", e.target.value)} /><span>{exercise.unit === 'minutes' ? 'minutos' : exercise.unit === 'seconds' ? 'segundos' : 'repetições'} <small>alvo {exercise.reps}</small></span></label>
       <label><input aria-label="Carga da série atual em kg" type="number" inputMode="decimal" min="0" max="1000" step="0.5" disabled={index === undefined} value={emptyField === `${key}:load` || Number.isNaN(values.load) ? "" : values.load}
-        onFocus={e => { if (e.currentTarget.value === "0") draft("load", ""); else e.currentTarget.select(); }}
+        onClick={interact} onFocus={e => { if (e.currentTarget.value === "0") setEmptyField(`${key}:load`); else e.currentTarget.select(); }}
         onBlur={() => setEmptyField(null)} onChange={e => draft("load", e.target.value)} /><span>kg</span></label>
       {previous && <small className="execution-previous">Última execução: {previous.reps} {exercise.unit === 'minutes' ? 'minutos' : exercise.unit === 'seconds' ? 'segundos' : 'repetições'} · {previous.load.toLocaleString("pt-BR")} kg</small>}
     </div>
@@ -100,7 +102,7 @@ export default function Session({ session, history, update, back, finish }: {
       <button className="rest-skip" disabled={remaining === 0} onClick={() => update(s => ({ ...s, rest: emptyRest() }))}>Pular descanso</button>
     </div>
     <footer className="execution-controls">
-      <button className="execution-circle" aria-label="Sair da execução e preservar progresso" onClick={back}><X /></button>
+      <button className="execution-circle" aria-label="Sair da execução e preservar progresso" onClick={leave}><X /></button>
       <button className="execution-circle" disabled={remaining === 0} aria-label={running ? "Pausar descanso" : "Retomar descanso"} onClick={() => {
         const current = rest.endsAt ? Math.max(0, Math.ceil((rest.endsAt - Date.now()) / 1000)) : rest.remaining;
         if (!current) return;
@@ -109,11 +111,11 @@ export default function Session({ session, history, update, back, finish }: {
       }}>{running || remaining === 0 ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}</button>
       <button className="execution-circle confirm" aria-label={recorded ? "Série já concluída; alterações salvas automaticamente" : "Concluir série atual"} disabled={!!recorded || locked || index === undefined || !valid} onClick={confirm}><Check /></button>
     </footer>
-    {showList && <Modal title="Exercícios do treino" onClose={() => setShowList(false)}>
+    {showList && <Modal title="Exercícios do treino" onClose={() => { interact(); setShowList(false); }}>
       <div className="execution-list">{workout.exercises.map((e, i) => <button key={e.id} aria-current={i === currentExercise ? "step" : undefined} onClick={() => move(i)}>
         <ExerciseImage name={e.name} imageUrl={e.imageUrl} /><span>{e.name}</span><small>{session.sets.filter(s => s.exerciseId === e.id).length}/{e.sets}</small>{nextSet(session, i) === undefined && <Check size={16} />}
       </button>)}</div>
-      <button className="button secondary full-width" onClick={() => { setShowList(false); finish(); }}>Finalizar treino agora</button>
+      <button className="button secondary full-width" onClick={() => { interact(); setShowList(false); finish(); }}>Finalizar treino agora</button>
     </Modal>}
   </section>;
 }

@@ -37,7 +37,8 @@ export interface SetLog {
 export interface Session {
   id: string;
   workout: Workout;
-  startedAt: string;
+  startedAt: string | null;
+  lastInteractionAt?: string;
   currentExercise: number;
   currentSet?: number;
   sets: SetLog[];
